@@ -18,7 +18,7 @@ app = Flask(__name__)
 
 CORS(
     app,
-    resources={r"/*": {"origins": "http://localhost:3000"}},
+    resources={r"/*": {"origins": "https://projectmanager-1-2uik.onrender.com"}},
     supports_credentials=True
 )
 
