@@ -19,7 +19,7 @@ export default function Dashboard() {
       return;
     }
 
-    fetch("http://127.0.0.1:5000/auth/me", {
+    fetch("https://projectmanager-knz5.onrender.com/auth/me", {
       method: "GET",
       headers: { Authorization: token }
     })
@@ -36,7 +36,7 @@ export default function Dashboard() {
   // FETCH PROJECTS
   useEffect(() => {
     const fetchProjects = async () => {
-      const res = await fetch("http://127.0.0.1:5000/allprojects", {
+      const res = await fetch("https://projectmanager-knz5.onrender.com/allprojects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email })
@@ -56,7 +56,7 @@ export default function Dashboard() {
 
       for (let p of projects) {
         const res = await fetch(
-          `http://127.0.0.1:5000/tasks/${p._id || p.id}`
+          `https://projectmanager-knz5.onrender.com/tasks/${p._id || p.id}`
         );
         const data = await res.json();
         all = [...all, ...data];

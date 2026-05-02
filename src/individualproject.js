@@ -20,7 +20,7 @@ export default function Individual() {
   useEffect(() => {
     const fetchProject = async () => {
       try {
-        const res = await fetch(`http://127.0.0.1:5000/projects/${id}`);
+        const res = await fetch(`https://projectmanager-knz5.onrender.com/projects/${id}`);
         const data = await res.json();
 
         setProject(data);
@@ -36,7 +36,7 @@ export default function Individual() {
   // GET TASKS
   const fetchTasks = async () => {
     try {
-      const res = await fetch(`http://127.0.0.1:5000/tasks/${id}`);
+      const res = await fetch(`https://projectmanager-knz5.onrender.com/tasks/${id}`);
       const data = await res.json();
 
       setTasks(data);
@@ -49,7 +49,7 @@ export default function Individual() {
   const createTask = async () => {
     if (!taskForm.title) return;
 
-    const res = await fetch("http://127.0.0.1:5000/tasks", {
+    const res = await fetch("https://projectmanager-knz5.onrender.com/tasks", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

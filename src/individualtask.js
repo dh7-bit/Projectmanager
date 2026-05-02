@@ -17,7 +17,7 @@ export default function IndividualTask() {
         setLoading(true);
 
         const res = await fetch(
-          `http://127.0.0.1:5000/individual/${taskid}`
+          `https://projectmanager-knz5.onrender.com/individual/${taskid}`
         );
 
         const data = await res.json();
@@ -36,7 +36,7 @@ export default function IndividualTask() {
   const completeTask = async () => {
     try {
       const res = await fetch(
-        `http://127.0.0.1:5000/tasks/update/${taskid}`,
+        `https://projectmanager-knz5.onrender.com/tasks/update/${taskid}`,
         {
           method: "PUT",
           headers: {
